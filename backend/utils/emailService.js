@@ -4,8 +4,8 @@ const fs = require('fs');
 const EmailLog = require('../models/EmailLog');
 
 const LOGO_ATTACHMENT = {
-  filename: 'pflogo.png',
-  path: path.join(__dirname, '../../frontend/public/assets/pflogo.png'),
+  filename: 'pflogo.webp',
+  path: path.join(__dirname, '../../frontend/public/assets/pflogo.webp'),
   cid: 'logo',
   contentDisposition: 'inline'
 };
@@ -345,9 +345,20 @@ const sendAdminNotification = async (donor) => {
 
 // ─── Inquiry Acknowledgment Email (Luxury Minimalist) ────────────────────────
 const sendInquiryAcknowledgment = async (inquiry) => {
-  console.log(`[Email Trace] sendInquiryAcknowledgment called for inquiry: ${inquiry.email}`);
+  console.log(`[Email Trace] [sendInquiryAcknowledgment] Entered function.`);
+  
+  if (!inquiry) {
+    console.error(`[Email Trace] [sendInquiryAcknowledgment] ERROR: inquiry object is null or undefined!`);
+    return;
+  }
+  
+  console.log(`[Email Trace] [sendInquiryAcknowledgment] Inquiry details: name="${inquiry.name}", email="${inquiry.email}", type="${inquiry.type}", source="${inquiry.source || 'N/A'}"`);
+  
+  console.log(`[Email Trace] [sendInquiryAcknowledgment] Checking environment variable existence...`);
+  console.log(`[Email Trace] [sendInquiryAcknowledgment] process.env.RESEND_API_KEY is ${process.env.RESEND_API_KEY ? 'DEFINED' : 'UNDEFINED'}`);
+  
   if (!process.env.RESEND_API_KEY) {
-    console.warn('[Email Trace] RESEND_API_KEY not configured. Skipping sendInquiryAcknowledgment.');
+    console.warn('[Email Trace] [sendInquiryAcknowledgment] WARNING: RESEND_API_KEY is not configured in process.env! Exiting early via conditional return.');
     return;
   }
 
@@ -357,6 +368,7 @@ const sendInquiryAcknowledgment = async (inquiry) => {
   const subTitle = isVolunteer ? 'Volunteer Application Received' : 'Message Received';
   const date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
+  console.log(`[Email Trace] [sendInquiryAcknowledgment] Initializing transporter...`);
   const transporter = createTransporter();
   const mailOptions = {
     from: `Patel Foundation <${process.env.EMAIL_FROM || 'donations@patelfoundation.org'}>`,
@@ -406,7 +418,7 @@ const sendInquiryAcknowledgment = async (inquiry) => {
       <p class="body-text">
         In the meantime, we invite you to explore our latest updates and stories of impact on our digital platform.
       </p>
-
+ 
       <div class="signature">With Gratitude,<br>The Patel Foundation</div>
       
       <div class="footer">Sent on ${date} · Official Correspondence</div>
@@ -416,12 +428,34 @@ const sendInquiryAcknowledgment = async (inquiry) => {
 </html>`,
   };
 
+  console.log(`[Email Trace] [sendInquiryAcknowledgment] Prepared mailOptions. Subject: "${mailOptions.subject}". To: "${mailOptions.to}".`);
+  console.log(`[Email Trace] [sendInquiryAcknowledgment] Attachments config - Logo Path: "${LOGO_ATTACHMENT.path}", Filename: "${LOGO_ATTACHMENT.filename}"`);
+
   try {
-    await transporter.sendMail({ ...mailOptions, attachments: [LOGO_ATTACHMENT] });
-    logEmail(email, `Inquiry Acknowledgment`, 'acknowledgment', 'sent', null, inquiry.source || 'USA');
+    console.log(`[Email Trace] [sendInquiryAcknowledgment] [Try-Block Entered] Calling transporter.sendMail (before request)...`);
+    const response = await transporter.sendMail({ ...mailOptions, attachments: [LOGO_ATTACHMENT] });
+    console.log(`[Email Trace] [sendInquiryAcknowledgment] transporter.sendMail completed successfully (after request).`);
+    console.log(`[Email Trace] [sendInquiryAcknowledgment] Resend API Response:`, JSON.stringify(response));
+    
+    console.log(`[Email Trace] [sendInquiryAcknowledgment] Logging email status to database...`);
+    await logEmail(email, `Inquiry Acknowledgment`, 'acknowledgment', 'sent', null, inquiry.source || 'USA');
+    console.log(`[Email Trace] [sendInquiryAcknowledgment] Successfully logged to database as 'sent'.`);
   } catch (e) {
-    logEmail(email, `Inquiry Acknowledgment`, 'acknowledgment', 'failed', e.message, inquiry.source || 'USA');
+    console.error(`[Email Trace] [sendInquiryAcknowledgment] [Catch-Block Entered] Exception caught during sendMail execution:`, e.message || e);
+    console.error(`[Email Trace] [sendInquiryAcknowledgment] Full error stack trace:`, e.stack || e);
+    
+    console.log(`[Email Trace] [sendInquiryAcknowledgment] Logging email failure status to database...`);
+    try {
+      await logEmail(email, `Inquiry Acknowledgment`, 'acknowledgment', 'failed', e.message, inquiry.source || 'USA');
+      console.log(`[Email Trace] [sendInquiryAcknowledgment] Successfully logged to database as 'failed'.`);
+    } catch (logErr) {
+      console.error(`[Email Trace] [sendInquiryAcknowledgment] FAILED to log failure status to database:`, logErr.message || logErr);
+    }
+    
+    console.warn(`[Email Trace] [sendInquiryAcknowledgment] Exception is NOT being rethrown to prevent request failure, but the email delivery DID fail.`);
   }
+  
+  console.log(`[Email Trace] [sendInquiryAcknowledgment] Function execution finished.`);
 };
 
 // ─── Event Registration Receipt (Premium Dark/Gold Theme) ───────────────────
