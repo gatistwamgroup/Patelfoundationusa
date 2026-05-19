@@ -36,6 +36,15 @@ app.get('/', (req, res) => {
   res.status(200).json({ message: 'Patel Foundation API is running...' });
 });
 
+// Ping endpoint for anti-sleep and monitoring
+app.get('/ping', (req, res) => {
+  console.log('[Health Check] Ping received.');
+  res.status(200).json({
+    status: 'ok',
+    message: 'Patel Foundation backend is alive'
+  });
+});
+
 // Mount routes
 app.use('/api', testRoutes);
 app.use('/api/auth', authRoutes);
@@ -85,13 +94,15 @@ app.set('io', io);
 
 // --- KEEP ALIVE MECHANISM (Render Free Tier) ---
 const https = require('https');
-const SELF_URL = process.env.BACKEND_URL || `http://localhost:${PORT}`;
 
 // Self-ping every 14 minutes to prevent sleep
 setInterval(() => {
   if (process.env.NODE_ENV === 'production' && process.env.BACKEND_URL) {
     console.log('[Keep-Alive] Pinging self to stay awake...');
-    https.get(process.env.BACKEND_URL, (res) => {
+    const pingUrl = `${process.env.BACKEND_URL.replace(/\/$/, '')}/ping`;
+    const protocolClient = pingUrl.startsWith('https') ? https : http;
+    
+    protocolClient.get(pingUrl, (res) => {
       console.log(`[Keep-Alive] Status: ${res.statusCode}`);
     }).on('error', (err) => {
       console.error(`[Keep-Alive] Error: ${err.message}`);
