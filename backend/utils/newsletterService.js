@@ -74,7 +74,7 @@ const sendNewsletterBlast = async (subscribers, subject, content) => {
           <!-- Header -->
           <tr>
             <td align="center" style="padding: 40px 40px 20px;">
-              <img src="https://mypatelfoundation.org/assets/pflogo.webp" alt="Patel Foundation" width="140" style="display: block; border: 0; outline: none; margin-bottom: 24px;">
+              <img src="https://mypatelfoundation.org/assets/pflogo.webp" alt="Patel Foundation" width="140" style="display: inline-block; vertical-align: middle; border: 0; outline: none; margin: 0 auto 24px; width: 140px; height: auto;">
               <div style="width: 32px; height: 1px; background-color: #c5a880; margin: 16px auto;"></div>
               <p style="font-size: 10px; font-weight: 600; color: #8a8880; text-transform: uppercase; letter-spacing: 2px; margin: 0;">Community Update</p>
             </td>
