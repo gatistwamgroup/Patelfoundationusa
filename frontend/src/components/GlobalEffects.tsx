@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const GlobalEffects = () => {
+    const isMobile = useIsMobile();
     const cursorX = useMotionValue(-100);
     const cursorY = useMotionValue(-100);
 
@@ -10,6 +12,7 @@ const GlobalEffects = () => {
     const cursorYSpring = useSpring(cursorY, springConfig);
 
     useEffect(() => {
+        if (isMobile) return;
         const moveCursor = (e: MouseEvent) => {
             cursorX.set(e.clientX);
             cursorY.set(e.clientY);
@@ -20,7 +23,9 @@ const GlobalEffects = () => {
         return () => {
             window.removeEventListener('mousemove', moveCursor);
         };
-    }, []);
+    }, [isMobile]);
+
+    if (isMobile) return null;
 
     return (
         <>

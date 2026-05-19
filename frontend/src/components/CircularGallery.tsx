@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { Camera, Mesh, Plane, Program, Renderer, Texture, Transform } from 'ogl';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import './CircularGallery.css';
 
@@ -472,8 +472,20 @@ export default function CircularGallery({
 }) {
   const containerRef = useRef(null);
   const appRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  useEffect(() => {
+    if (isMobile) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -500,7 +512,33 @@ export default function CircularGallery({
         appRef.current = null;
       }
     };
-  }, [items, bend, textColor, borderRadius, font, scrollSpeed, scrollEase]);
+  }, [items, bend, textColor, borderRadius, font, scrollSpeed, scrollEase, isMobile]);
+
+  if (isMobile) {
+    const galleryItems = items && items.length ? items : [];
+    return (
+      <div className="w-full h-full overflow-x-auto flex gap-4 px-6 py-6 scrollbar-hide snap-x snap-mandatory bg-white select-none">
+        {galleryItems.map((item, index) => (
+          <div 
+            key={index} 
+            className="snap-center shrink-0 w-[80vw] h-[350px] rounded-3xl overflow-hidden relative shadow-lg border border-slate-100"
+          >
+            <img 
+              src={item.image} 
+              alt={item.text || 'Gallery Image'} 
+              className="w-full h-full object-cover"
+              loading="lazy"
+            />
+            {item.text && (
+              <div className="absolute bottom-6 left-6 right-6 bg-slate-900/90 backdrop-blur-md p-4 rounded-2xl text-white text-base font-semibold shadow-xl border border-white/10">
+                {item.text}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    );
+  }
 
   return <div className="circular-gallery" ref={containerRef} />;
 }

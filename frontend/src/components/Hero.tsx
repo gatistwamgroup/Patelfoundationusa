@@ -4,6 +4,7 @@ import { Sparkles, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import MagneticButton from './MagneticButton';
 import TextType from './TextType';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 import { MEDIA } from '@/data/media';
 import HandwrittenNote from './HandwrittenNote';
@@ -19,6 +20,8 @@ const GALLERY_IMAGES = [
 
 const Hero = () => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const isMobile = useIsMobile();
+
 
   return (
     <section className="relative min-h-screen w-full bg-[#FDFBF7] flex flex-col justify-center overflow-hidden pt-32 pb-20">
@@ -62,12 +65,12 @@ const Hero = () => {
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          animate={{
+          animate={isMobile ? { opacity: 1, y: 0 } : {
             opacity: 1,
             y: 0,
             scale: [1, 1.01, 1],
           }}
-          transition={{
+          transition={isMobile ? { delay: 0.2 } : {
             delay: 0.2,
             scale: { duration: 6, repeat: Infinity, ease: "easeInOut" }
           }}
@@ -132,22 +135,22 @@ const Hero = () => {
                 ${hoveredIndex !== null && hoveredIndex !== index ? 'md:opacity-50 md:grayscale' : 'opacity-100 grayscale-0'}
               `}
             >
-              {/* Continuous subtle breathing & panning effect */}
+              {/* Continuous subtle breathing & panning effect (disabled on mobile for performance) */}
               <motion.div
-                className="absolute inset-0 w-[110%] h-[110%] -left-[5%] -top-[5%]"
-                animate={{
+                className={isMobile ? "absolute inset-0 w-full h-full" : "absolute inset-0 w-[110%] h-[110%] -left-[5%] -top-[5%]"}
+                animate={isMobile ? {} : {
                   x: ["0%", "-2%", "2%", "0%"],
                   y: ["0%", "2%", "-2%", "0%"],
                   scale: [1, 1.05, 1],
                 }}
-                transition={{
+                transition={isMobile ? undefined : {
                   duration: 20 + index * 2,
                   repeat: Infinity,
                   ease: "linear"
                 }}
               >
                 <motion.img
-                  whileInView={{ scale: [1.2, 1], filter: ["brightness(1.4)", "brightness(1)"] }}
+                  whileInView={isMobile ? { scale: 1 } : { scale: [1.2, 1], filter: ["brightness(1.4)", "brightness(1)"] }}
                   viewport={{ amount: 0.4 }}
                   transition={{ duration: 1.2, ease: "easeOut" }}
                   src={img.src}
@@ -170,8 +173,8 @@ const Hero = () => {
                 <p className="text-3xl md:text-5xl font-serif font-medium flex items-center gap-3">
                   {img.title}
                   <motion.span
-                    animate={{ scale: [1, 1.2, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
+                    animate={isMobile ? {} : { scale: [1, 1.2, 1] }}
+                    transition={isMobile ? undefined : { duration: 2, repeat: Infinity }}
                     className="text-primary"
                   >
                     ❤
@@ -193,12 +196,12 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Scroll Indicator */}
+      {/* Scroll Indicator (Hidden on Mobile) */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 pointer-events-none"
       >
         <span className="text-[10px] bg-black/5 backdrop-blur-sm px-2 py-1 rounded-full uppercase tracking-widest text-slate-500">Scroll</span>
         <div className="w-[1px] h-12 bg-gradient-to-b from-slate-300 to-transparent overflow-hidden">
