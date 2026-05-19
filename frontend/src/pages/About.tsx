@@ -26,7 +26,7 @@ const RevealTitle = ({ children, className = "" }: { children: any, className?: 
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-10%" });
     return (
-        <motion.div
+        <motion.h2
             ref={ref}
             initial={{ clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)", y: 40 }}
             animate={isInView ? { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)", y: 0 } : {}}
@@ -34,7 +34,7 @@ const RevealTitle = ({ children, className = "" }: { children: any, className?: 
             className={className}
         >
             {children}
-        </motion.div>
+        </motion.h2>
     );
 };
 
@@ -256,19 +256,19 @@ const About = () => {
                         <div className="relative">
                             <div className="grid grid-cols-2 gap-3 md:gap-4">
                                 <motion.div whileHover={{ scale: 0.98 }} className="bg-white p-5 md:p-8 rounded-2xl border border-slate-100 shadow-xl shadow-slate-200/50 flex flex-col justify-center">
-                                    <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold text-orange-500 mb-1 md:mb-2 flex items-baseline gap-0.5"><Counter from={0} to={200} duration={1.5} /><span>+</span></h3>
+                                    <div className="text-3xl md:text-4xl lg:text-5xl font-bold text-orange-500 mb-1 md:mb-2 flex items-baseline gap-0.5"><Counter from={0} to={200} duration={1.5} /><span>+</span></div>
                                     <p className="text-slate-400 text-[10px] md:text-sm uppercase tracking-widest leading-tight">Daily Meals</p>
                                 </motion.div>
                                 <motion.div whileHover={{ scale: 0.98 }} className="bg-white p-5 md:p-8 rounded-2xl border border-slate-100 shadow-xl shadow-slate-200/50 md:mt-12 flex flex-col justify-center">
-                                    <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold text-orange-500 mb-1 md:mb-2 flex items-baseline gap-0.5"><Counter from={0} to={100} duration={1} /><span>+</span></h3>
+                                    <div className="text-3xl md:text-4xl lg:text-5xl font-bold text-orange-500 mb-1 md:mb-2 flex items-baseline gap-0.5"><Counter from={0} to={100} duration={1} /><span>+</span></div>
                                     <p className="text-slate-400 text-[10px] md:text-sm uppercase tracking-widest leading-tight">Picnic Families</p>
                                 </motion.div>
                                 <motion.div whileHover={{ scale: 0.98 }} className="bg-white p-5 md:p-8 rounded-2xl border border-slate-100 shadow-xl shadow-slate-200/50 flex flex-col justify-center">
-                                    <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold text-orange-500 mb-1 md:mb-2 flex items-baseline gap-0.5"><Counter from={0} to={100} duration={1.5} /><span>+</span></h3>
+                                    <div className="text-3xl md:text-4xl lg:text-5xl font-bold text-orange-500 mb-1 md:mb-2 flex items-baseline gap-0.5"><Counter from={0} to={100} duration={1.5} /><span>+</span></div>
                                     <p className="text-slate-400 text-[10px] md:text-sm uppercase tracking-widest leading-tight">Patient Care</p>
                                 </motion.div>
                                 <motion.div whileHover={{ scale: 0.98 }} className="bg-white p-5 md:p-8 rounded-2xl border border-slate-100 shadow-xl shadow-slate-200/50 md:mt-12 flex flex-col justify-center">
-                                    <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold text-orange-500 mb-1 md:mb-2">100%</h3>
+                                    <div className="text-3xl md:text-4xl lg:text-5xl font-bold text-orange-500 mb-1 md:mb-2">100%</div>
                                     <p className="text-slate-400 text-[10px] md:text-sm uppercase tracking-widest leading-tight">Graduation</p>
                                 </motion.div>
                             </div>

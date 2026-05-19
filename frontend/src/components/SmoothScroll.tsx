@@ -3,6 +3,16 @@ import Lenis from 'lenis';
 
 const SmoothScroll = () => {
     useEffect(() => {
+        // Check if device is mobile or touch-enabled to use native smooth momentum scroll
+        const isMobileOrTouch = 
+            window.matchMedia('(max-width: 768px)').matches || 
+            ('ontouchstart' in window) || 
+            (navigator.maxTouchPoints > 0);
+
+        if (isMobileOrTouch) {
+            return;
+        }
+
         const lenis = new Lenis({
             duration: 1.5,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

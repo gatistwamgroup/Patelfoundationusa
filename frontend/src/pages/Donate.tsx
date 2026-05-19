@@ -158,12 +158,41 @@ const Donate = () => {
         setIsProcessing(false);
     }, []);
 
+    const donateSchema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": ["NGO", "Organization"],
+                "@id": "https://mypatelfoundation.org/#organization",
+                "name": "Patel Foundation (USA)",
+                "url": "https://mypatelfoundation.org",
+                "logo": "https://mypatelfoundation.org/assets/patel-foundation-logo.webp",
+                "description": "A US-based 501(c)(3) nonprofit empowering communities through education, healthcare, and sustainable development.",
+                "taxID": "XX-XXXXXXX", // User should provide actual EIN if available
+                "address": {
+                  "@type": "PostalAddress",
+                  "addressCountry": "USA"
+                },
+                "sameAs": [
+                  "https://www.facebook.com/patelfoundation",
+                  "https://twitter.com/patelfoundation",
+                  "https://www.instagram.com/patelfoundation"
+                ],
+                "potentialAction": {
+                    "@type": "DonateAction",
+                    "target": "https://mypatelfoundation.org/donate"
+                }
+            }
+        ]
+    };
+
     return (
         <main className="bg-[#FDFBF7] text-foreground font-sans selection:bg-primary/20">
             <SEO 
                 title="Donate to Patel Foundation | Support 501(c)(3) Impact" 
                 description="Make a US tax-deductible donation to the Patel Foundation. Your contribution directly funds education, healthcare, and nutrition programs for rural communities in India." 
                 keywords="Donate to NGO, Tax Deductible Donation, 501c3 Charity India, Support Rural Education, Child Health Charity, Global Giving"
+                schema={donateSchema}
             />
             <Navbar />
 
@@ -191,15 +220,15 @@ const Donate = () => {
                                         <div className="w-16 h-16 mx-auto bg-slate-900 rounded-full flex items-center justify-center text-white mb-6">
                                             <Gift size={24} />
                                         </div>
-                                        <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-2">A Gift of Impact</h3>
-                                        <h2 className="text-3xl font-serif text-slate-900">Donation Certificate</h2>
+                                        <span className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-2 block">A Gift of Impact</span>
+                                        <span className="text-3xl font-serif text-slate-900 block">Donation Certificate</span>
                                     </div>
 
                                     <div className="py-8 w-full border-t border-b border-slate-100 my-4">
                                         <p className="text-slate-400 text-sm uppercase tracking-wide mb-2">In Honor Of</p>
-                                        <h1 className="text-4xl md:text-5xl font-serif text-slate-900 break-words">
+                                        <span className="text-4xl md:text-5xl font-serif text-slate-900 break-words block">
                                             {recipientName || "Recipient Name"}
-                                        </h1>
+                                        </span>
                                         {message && <p className="mt-4 font-serif italic text-slate-500 max-w-[80%] mx-auto">"{message}"</p>}
                                     </div>
 
@@ -241,9 +270,9 @@ const Donate = () => {
                                             </span>
                                         </div>
 
-                                        <h2 className="text-4xl lg:text-5xl font-serif leading-tight mb-4">
+                                        <div className="text-4xl lg:text-5xl font-serif leading-tight mb-4 font-medium">
                                             "Your ${currentAmount || '0'} contribution {activeTier.impact}"
-                                        </h2>
+                                        </div>
                                         <p className="text-white/50 text-xl font-light">
                                             Join 2,500+ donors changing lives today.
                                         </p>

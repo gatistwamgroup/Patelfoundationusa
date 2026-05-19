@@ -1,14 +1,14 @@
 import { lazy, Suspense } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import About from '@/components/About';
-import JourneyRoadmap from '@/components/JourneyRoadmap';
-import FounderLetter from '@/components/FounderLetter';
-import ImpactStats from '@/components/ImpactStats';
-import Programs from '@/components/Programs';
-import WallOfHope from '@/components/WallOfHope';
 import SEO from '@/components/SEO';
 
+const About = lazy(() => import('@/components/About'));
+const JourneyRoadmap = lazy(() => import('@/components/JourneyRoadmap'));
+const FounderLetter = lazy(() => import('@/components/FounderLetter'));
+const ImpactStats = lazy(() => import('@/components/ImpactStats'));
+const Programs = lazy(() => import('@/components/Programs'));
+const WallOfHope = lazy(() => import('@/components/WallOfHope'));
 const LatestStories = lazy(() => import('@/components/LatestStories'));
 const GrandFinale = lazy(() => import('@/components/GrandFinale'));
 
@@ -22,13 +22,13 @@ const Index = () => {
       />
       <Navbar />
       <Hero />
-      <About />
-      <JourneyRoadmap />
-      <FounderLetter />
-      <WallOfHope />
-      <ImpactStats />
-      <Programs />
-      <Suspense fallback={null}>
+      <Suspense fallback={<div className="min-h-[200px]" />}>
+        <About />
+        <JourneyRoadmap />
+        <FounderLetter />
+        <WallOfHope />
+        <ImpactStats />
+        <Programs />
         <LatestStories />
         <GrandFinale />
       </Suspense>
@@ -37,3 +37,4 @@ const Index = () => {
 };
 
 export default Index;
+

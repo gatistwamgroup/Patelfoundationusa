@@ -15,15 +15,15 @@ const FEATURED_STORY = {
     date: "Feb 10, 2026",
     author: "Sarah Jenkins",
     excerpt: "In a village where girls were forbidden to read, Ananya started a revolution with just one book.",
-    image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=2074",
+    image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=70",
     content: `
         <p>The first time Ananya held a book, she hid it under her shawl. In her village, nestled deep in the valleys of rural India, education was considered a luxury for boys and a distraction for girls.</p>
         <p>"My father told me that books would give me dangerous ideas," Ananya recalls, sitting in the sun-drenched courtyard that serves as her makeshift classroom. "He was right. They gave me the idea that I could clear the path for others."</p>
-        <h3>The First Step</h3>
+        <h2>The First Step</h2>
         <p>It began with a single English dictionary, found in a pile of donations intended for the boys' school. Ananya, then just 14, taught herself to decipher the words by comparing them to old newspapers. Word spread. Other girls, hungry for knowledge, began to gather in secret.</p>
         <blockquote>"Knowledge is the only wealth that cannot be stolen."</blockquote>
         <p>When the Patel Foundation learned of Ananya's initiative, we didn't come in with bulldozers. We came with a question: "What do you need?" The answer was simple: "We need a roof."</p>
-        <h3>Building the Dream</h3>
+        <h2>Building the Dream</h2>
         <p>Today, the 'Ananya Library' stands as a beacon of hope. It houses over 5,000 books and serves as a community hub for 300 girls. It is entirely solar-powered, connected to the internet, and managed by the girls themselves.</p>
         <p>Ananya is now studying law on a full scholarship. "This library is not just a building," she says. "It is a fortress. Inside these walls, we are scientists, poets, and leaders."</p>
     `
@@ -53,9 +53,44 @@ const RenderStoryDetail = ({ story }: { story: any }) => {
         }
     };
 
+    let formattedDate = "2026-02-10";
+    try {
+        const d = new Date(story.date);
+        if (!isNaN(d.getTime())) {
+            formattedDate = d.toISOString().split('T')[0];
+        }
+    } catch (e) {
+        // ignore
+    }
+
+    const articleSchema = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": story.title,
+        "description": story.excerpt,
+        "image": story.image.startsWith('http') ? story.image : `https://mypatelfoundation.org${story.image}`,
+        "datePublished": formattedDate,
+        "author": {
+            "@type": "Person",
+            "name": story.author
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Patel Foundation USA",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://mypatelfoundation.org/assets/patel-foundation-logo.webp"
+            }
+        },
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": `https://mypatelfoundation.org/stories/${story.id}`
+        }
+    };
+
     return (
         <main className="bg-[#FDFBF7] text-slate-900 font-sans selection:bg-orange-100 selection:text-orange-900 min-h-screen">
-            <SEO title={`${story.title} | Patel Foundation Journal`} description={story.excerpt} />
+            <SEO title={`${story.title} | Patel Foundation Journal`} description={story.excerpt} schema={articleSchema} />
 
             {/* Reading Progress Bar */}
             <motion.div
@@ -74,6 +109,8 @@ const RenderStoryDetail = ({ story }: { story: any }) => {
                     animate={{ scale: 1 }}
                     transition={{ duration: 1.6, ease: 'easeOut' }}
                     className="absolute inset-0 w-full h-full object-cover opacity-60"
+                    loading="eager"
+                    fetchPriority="high"
                 />
                 {/* Gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20" />
@@ -217,7 +254,7 @@ const RenderStoryDetail = ({ story }: { story: any }) => {
                         <div className="flex items-end justify-between mb-12">
                             <div>
                                 <span className="text-orange-600 text-xs font-bold uppercase tracking-widest block mb-2">Continue Reading</span>
-                                <h3 className="text-3xl md:text-4xl font-serif font-medium text-slate-900">More Stories</h3>
+                                <h2 className="text-3xl md:text-4xl font-serif font-medium text-slate-900">More Stories</h2>
                             </div>
                             <Link
                                 to="/stories"
@@ -241,15 +278,16 @@ const RenderStoryDetail = ({ story }: { story: any }) => {
                                             <img
                                                 src={s.image}
                                                 alt={s.title}
+                                                loading="lazy"
                                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                             />
                                         </div>
                                         <span className="text-orange-600 text-[10px] font-bold uppercase tracking-widest block mb-2">
                                             {s.category}
                                         </span>
-                                        <h4 className="text-lg font-serif font-medium text-slate-900 group-hover:text-orange-600 transition-colors leading-snug line-clamp-2">
+                                        <h3 className="text-lg font-serif font-medium text-slate-900 group-hover:text-orange-600 transition-colors leading-snug line-clamp-2">
                                             {s.title}
-                                        </h4>
+                                        </h3>
                                         <p className="text-sm text-slate-400 mt-2 line-clamp-2 font-light">{s.excerpt}</p>
                                     </Link>
                                 </motion.div>

@@ -152,7 +152,7 @@ const Contact = () => {
                                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
                                 <div className="absolute bottom-10 left-10 right-10">
                                     <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-orange-400 mb-2 block">Our Foundations</span>
-                                    <h3 className="text-3xl font-serif text-white mb-4">Deeply Rooted, <br /> Globally Focused.</h3>
+                                    <div className="text-3xl font-serif text-white mb-4 font-medium">Deeply Rooted, <br /> Globally Focused.</div>
                                     <div className="flex flex-col">
                                         <span className="font-handwritten text-4xl text-white/90">Kunj Patel</span>
                                         <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Founder & Visionary</span>
@@ -167,7 +167,7 @@ const Contact = () => {
                                         <Mail size={18} />
                                     </div>
                                     <div>
-                                        <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Email</h4>
+                                        <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Email</div>
                                         <p className="text-lg font-medium text-slate-800">info@patelfoundation.org</p>
                                     </div>
                                 </div>
@@ -177,7 +177,7 @@ const Contact = () => {
                                         <Phone size={18} />
                                     </div>
                                     <div>
-                                        <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Phone</h4>
+                                        <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Phone</div>
                                         <p className="text-lg font-medium text-slate-800">+1 (800) 555-0199</p>
                                     </div>
                                 </div>
@@ -187,7 +187,7 @@ const Contact = () => {
                                         <MapPin size={18} />
                                     </div>
                                     <div>
-                                        <h4 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">HQ</h4>
+                                        <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">HQ</div>
                                         <p className="text-lg font-medium text-slate-800 leading-snug">
                                             123 Foundation Way, Suite 500<br />
                                             New York, NY 10001
@@ -225,7 +225,7 @@ const Contact = () => {
                                 <div className="absolute top-0 right-0 w-64 h-64 bg-orange-50/50 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2" />
                                 
                                 <div className="mb-12">
-                                    <h3 className="text-4xl font-serif mb-4 leading-tight">Send a Dispatch.</h3>
+                                    <h2 className="text-4xl font-serif mb-4 leading-tight">Send a Dispatch.</h2>
                                     <p className="text-slate-500 text-lg font-light">We typically respond within one business day.</p>
                                 </div>
 
@@ -326,11 +326,11 @@ const Contact = () => {
                         </div>
                         <div className="md:col-span-2 grid sm:grid-cols-2 gap-8">
                             <div className="p-8 rounded-3xl bg-[#FDFBF7] border border-slate-100">
-                                <h4 className="text-orange-600 font-bold uppercase tracking-widest text-[10px] mb-3">USA Operations</h4>
+                                <h3 className="text-orange-600 font-bold uppercase tracking-widest text-[10px] mb-3">USA Operations</h3>
                                 <p className="text-lg font-medium text-slate-800">Strategy, Major Gifts, & Global Governance.</p>
                             </div>
                             <div className="p-8 rounded-3xl bg-[#FDFBF7] border border-slate-100">
-                                <h4 className="text-orange-600 font-bold uppercase tracking-widest text-[10px] mb-3">India Field Teams</h4>
+                                <h3 className="text-orange-600 font-bold uppercase tracking-widest text-[10px] mb-3">India Field Teams</h3>
                                 <p className="text-lg font-medium text-slate-800">Direct Intervention, Village Care, & Joy.</p>
                             </div>
                         </div>

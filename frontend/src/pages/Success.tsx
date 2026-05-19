@@ -67,7 +67,7 @@ const SuccessPage = () => {
                         className="flex flex-col items-center gap-6"
                     >
                         <Loader2 className="w-12 h-12 animate-spin text-primary opacity-30" />
-                        <h2 className="text-2xl font-serif text-gray-700">Verifying your {isRegistration ? 'registration' : 'donation'}...</h2>
+                        <div className="text-2xl font-serif text-gray-700">Verifying your {isRegistration ? 'registration' : 'donation'}...</div>
                         <p className="text-gray-400 text-sm font-medium tracking-widest uppercase">Secured by PayPal Gateway</p>
                     </motion.div>
                 )}
@@ -120,7 +120,7 @@ const SuccessPage = () => {
                          <div className="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mb-6">
                             <span className="text-3xl">⚠️</span>
                         </div>
-                        <h2 className="text-3xl font-serif mb-4">Verification Needed</h2>
+                        <h1 className="text-3xl font-serif mb-4">Verification Needed</h1>
                         <p className="text-gray-500 mb-8 leading-relaxed">
                             We couldn't verify your donation automatically. If you've been charged, don't worry—our team will review this manually.
                         </p>

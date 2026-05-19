@@ -10,6 +10,7 @@ interface SEOProps {
     url?: string;
     type?: 'website' | 'article';
     noindex?: boolean;
+    schema?: Record<string, any> | Record<string, any>[];
 }
 
 const DEFAULT_KEYWORDS = "USA NGO, US Charity, 501c3 Nonprofit, International Development, Patel Foundation USA, Donate from USA, Tax Deductible Charity, Global Impact, Rural Education India, Healthcare NGO";
@@ -21,7 +22,8 @@ const SEO = ({
     image = MEDIA.brand.logoFull, 
     url,
     type = 'website',
-    noindex = false
+    noindex = false,
+    schema
 }: SEOProps) => {
     const location = useLocation();
     const siteUrl = "https://mypatelfoundation.org"; // Replace with your final production domain
@@ -84,9 +86,9 @@ const SEO = ({
         script.id = 'schema-org-jsonld';
         script.type = 'application/ld+json';
         
-        const jsonLd = {
+        const defaultSchema = {
             "@context": "https://schema.org",
-            "@type": "NGO",
+            "@type": ["NGO", "Organization"],
             "name": "Patel Foundation (USA)",
             "url": siteUrl,
             "logo": `${siteUrl}/assets/patel-foundation-logo.webp`,
@@ -103,10 +105,12 @@ const SEO = ({
             ]
         };
 
+        const jsonLd = schema || defaultSchema;
+
         script.text = JSON.stringify(jsonLd);
         document.head.appendChild(script);
 
-    }, [fullTitle, description, keywords, image, currentUrl, type, noindex]);
+    }, [fullTitle, description, keywords, image, currentUrl, type, noindex, schema]);
 
     return null;
 };

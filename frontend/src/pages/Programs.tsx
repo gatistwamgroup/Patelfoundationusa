@@ -107,7 +107,7 @@ const Card = ({ i, program, progress, range, targetScale }: { i: number, program
                             </div>
                         </div>
 
-                        <h3 className="text-xs md:text-sm font-bold uppercase tracking-widest text-primary mb-2">{program.subtitle}</h3>
+                        <p className="text-xs md:text-sm font-bold uppercase tracking-widest text-primary mb-2">{program.subtitle}</p>
                         <h2 className="text-3xl md:text-5xl font-serif text-slate-900 mb-4 md:mb-6 leading-tight">{program.title}</h2>
 
                         <p className="text-slate-500 leading-relaxed text-base md:text-lg font-light mb-6 md:mb-8">

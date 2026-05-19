@@ -11,7 +11,7 @@ const items = [
     },
     {
         id: 2,
-        image: "https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=2070&auto=format&fit=crop",
+        image: "https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=400&q=70",
         note: "Lunch is the best time.",
         name: "Rahul, 9",
         rotation: 2
@@ -58,6 +58,7 @@ const WallOfHope = () => {
                                 <img
                                     src={item.image}
                                     alt={item.name}
+                                    loading="lazy"
                                     className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
                                 />
                             </div>

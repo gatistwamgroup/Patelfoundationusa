@@ -57,7 +57,7 @@ const VideoCard = ({ item }: { item: any }) => {
 
             <div className="absolute bottom-6 left-6 z-20 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                 <span className="text-xs font-bold uppercase tracking-widest text-orange-400 mb-1 block drop-shadow-sm">{item.category}</span>
-                <h3 className="text-white text-2xl font-serif drop-shadow-md">{item.title}</h3>
+                <h2 className="text-white text-2xl font-serif drop-shadow-md">{item.title}</h2>
             </div>
         </motion.div>
     );
@@ -83,7 +83,7 @@ const ImageCard = ({ item }: { item: any }) => (
 
         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
             <span className="text-xs font-bold uppercase tracking-widest text-white/80 mb-1 block translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">{item.category}</span>
-            <h3 className="text-white text-2xl font-serif translate-y-4 group-hover:translate-y-0 transition-transform duration-300">{item.title}</h3>
+            <h2 className="text-white text-2xl font-serif translate-y-4 group-hover:translate-y-0 transition-transform duration-300">{item.title}</h2>
         </div>
     </motion.div>
 );

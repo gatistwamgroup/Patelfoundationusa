@@ -227,9 +227,71 @@ const EventRegistration = () => {
     { image: MEDIA.events.reliefWork, text: "" },
   ];
 
+  const eventSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Event",
+        "name": "Patel Foundation USA Awareness & Fundraising Gala 2026",
+        "description": "Join Patel Foundation USA for a special gathering dedicated to empowering underprivileged children in rural India through education, nutrition, and care.",
+        "startDate": "2026-10-24T18:30:00-05:00",
+        "endDate": "2026-10-24T22:30:00-05:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "The Grand Ballroom",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "The Grand Ballroom, NY",
+            "addressLocality": "New York City",
+            "addressRegion": "NY",
+            "addressCountry": "US"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "Patel Foundation USA",
+          "url": "https://mypatelfoundation.org"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Standard Seat Ticket",
+            "price": "150",
+            "priceCurrency": "USD",
+            "validFrom": "2026-05-19",
+            "url": "https://mypatelfoundation.org/event-registration",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "VIP Table Ticket",
+            "price": "1200",
+            "priceCurrency": "USD",
+            "validFrom": "2026-05-19",
+            "url": "https://mypatelfoundation.org/event-registration",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map(faq => ({
+          "@type": "Question",
+          "name": faq.q,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.a
+          }
+        }))
+      }
+    ]
+  };
+
   return (
     <div className="bg-white min-h-screen overflow-x-hidden text-slate-900 font-sans selection:bg-[#e08f24]/20">
-      <SEO title="Event Registration | Patel Foundation USA" description="Join us for an evening that can change lives." />
+      <SEO title="Event Registration | Patel Foundation USA" description="Join us for an evening that can change lives." schema={eventSchema} />
       <Navbar />
       
       <AnimatePresence>
@@ -247,13 +309,13 @@ const EventRegistration = () => {
               </div>
             </div>
             
-            <motion.h2 
+            <motion.div 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               className="text-2xl font-serif mb-2"
             >
               Preparing secure PayPal checkout...
-            </motion.h2>
+            </motion.div>
             <p className="text-slate-400 text-sm max-w-[280px] text-center font-medium leading-relaxed">
               Redirecting you to PayPal to complete your registration securely.
             </p>
@@ -337,7 +399,7 @@ const EventRegistration = () => {
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="lg:absolute top-0 right-0 lg:w-[45%] h-[60vh] lg:h-full relative overflow-hidden group"
         >
-          <img src={MEDIA.hero.education} alt="Hero" className="w-full h-full object-cover transform scale-105 group-hover:scale-100 transition-transform duration-[2000ms] ease-out" />
+          <img src={MEDIA.hero.education} alt="Hero" className="w-full h-full object-cover transform scale-105 group-hover:scale-100 transition-transform ease-out" style={{ transitionDuration: '2000ms' }} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-80" />
 
           <motion.div
@@ -346,7 +408,7 @@ const EventRegistration = () => {
             transition={{ delay: 0.8, duration: 0.8 }}
             className="absolute bottom-12 left-12 right-12 lg:right-auto bg-white/95 backdrop-blur-md p-8 rounded-2xl shadow-2xl max-w-[340px] border border-white/50 hover:-translate-y-2 transition-transform duration-500"
           >
-            <h3 className="text-xl font-serif font-bold text-slate-900 mb-2">Be a Part of Real Change</h3>
+            <div className="text-xl font-serif font-bold text-slate-900 mb-2">Be a Part of Real Change</div>
             <p className="text-sm text-slate-500 mb-4 leading-relaxed">Your presence helps create a brighter future for children in need.</p>
             <div className="w-8 h-8 rounded-full bg-[#fcf3e6] flex items-center justify-center">
               <Heart className="w-4 h-4 text-[#e08f24] fill-[#e08f24] animate-pulse" />
@@ -414,7 +476,7 @@ const EventRegistration = () => {
                     <div className="w-12 h-12 rounded-full bg-[#fcf3e6] flex items-center justify-center mb-4 group-hover:bg-[#e08f24] transition-colors duration-300">
                       <item.icon className="text-[#e08f24] w-5 h-5 group-hover:text-white transition-colors duration-300" />
                     </div>
-                    <h4 className="font-serif font-bold text-slate-900 mb-2 group-hover:text-[#e08f24] transition-colors duration-300">{item.title}</h4>
+                    <h3 className="font-serif font-bold text-slate-900 mb-2 group-hover:text-[#e08f24] transition-colors duration-300">{item.title}</h3>
                     <p className="text-sm text-slate-500">{item.desc}</p>
                   </motion.div>
                 ))}
@@ -514,7 +576,7 @@ const EventRegistration = () => {
                     <div className="w-12 h-12 rounded-full bg-[#fcf3e6] border-4 border-white shadow-sm flex items-center justify-center text-xs font-bold text-[#e08f24] mb-6 relative z-10 group-hover:bg-[#e08f24] group-hover:text-white transition-colors duration-300">
                       {i + 1}
                     </div>
-                    <h4 className="font-serif font-bold text-slate-900 mb-2 leading-tight group-hover:text-[#e08f24] transition-colors duration-300">{item.title}</h4>
+                    <h3 className="font-serif font-bold text-slate-900 mb-2 leading-tight group-hover:text-[#e08f24] transition-colors duration-300">{item.title}</h3>
                     <p className="text-sm text-slate-500 mb-2">{item.desc}</p>
                     <p className="text-xs text-[#e08f24] font-bold uppercase tracking-wider bg-[#fcf3e6] px-2 py-1 rounded-full inline-block">{item.time}</p>
                   </motion.div>
@@ -538,7 +600,7 @@ const EventRegistration = () => {
 
             {/* Left Image Card */}
             <div className="lg:w-[40%] bg-slate-900 relative p-8 text-white flex flex-col justify-between overflow-hidden group">
-              <img src={MEDIA.hero.education} alt="Impact" className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-[2000ms]" />
+              <img src={MEDIA.hero.education} alt="Impact" className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform" style={{ transitionDuration: '2000ms' }} />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-slate-900/40" />
 
               <div className="relative z-10 grid grid-cols-2 gap-4 mb-6">
@@ -570,7 +632,7 @@ const EventRegistration = () => {
                 transition={{ delay: 0.6, duration: 0.5 }}
                 className="relative z-10 bg-white text-slate-900 p-6 rounded-xl hover:shadow-xl transition-shadow"
               >
-                <h4 className="font-serif font-bold text-lg mb-3">What's included?</h4>
+                <h3 className="font-serif font-bold text-lg mb-3">What's included?</h3>
                 <ul className="space-y-2">
                   {[
                     "Access to all networking and sessions",
@@ -608,7 +670,7 @@ const EventRegistration = () => {
                 </p>
               </div>
 
-              <h3 className="text-2xl font-serif font-medium text-slate-900 mb-1">Reserve Your Seat</h3>
+              <h2 className="text-2xl font-serif font-medium text-slate-900 mb-1">Reserve Your Seat</h2>
               <p className="text-sm text-slate-500 mb-6">Fill out the form below to secure your ticket. You will be redirected to complete the payment.</p>
 
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -831,7 +893,7 @@ const EventRegistration = () => {
             transition={{ duration: 0.8 }}
             className="bg-[#0A0A0A] rounded-[2rem] p-12 md:p-16 flex flex-col md:flex-row items-center justify-between text-white relative overflow-hidden group"
           >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(224,143,36,0.15)_0%,transparent_70%)] group-hover:scale-110 transition-transform duration-[2000ms]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(224,143,36,0.15)_0%,transparent_70%)] group-hover:scale-110 transition-transform" style={{ transitionDuration: '2000ms' }} />
             <div className="relative z-10 text-center md:text-left mb-8 md:mb-0">
               <span className="text-sm font-bold tracking-widest text-[#e08f24] uppercase block mb-4">Join the</span>
               <h2 className="text-5xl font-serif font-medium mb-4">Global Movement.</h2>

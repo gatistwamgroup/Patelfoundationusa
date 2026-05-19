@@ -14,31 +14,31 @@ const testimonials = [
         quote: "My trip to Kavitha changed everything. Seeing the school, the meals, and the joy firsthand made me realize: this isn't just aid, it's family.",
         author: "Sarah Jenkins",
         role: "Volunteer since 2021",
-        image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000"
+        image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=70"
     },
     {
         quote: "The transparency is what hooked me. Knowing exactly where my contribution goes—from the kitchen to the classroom—is truly rare.",
         author: "Michael Chen",
         role: "Corporate Partner",
-        image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=1000"
+        image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=70"
     },
     {
         quote: "Every Sunday picnic is a celebration of human spirit. It's beautiful to see people from all walks of life coming together as one community.",
         author: "Anita Desai",
         role: "Community Member",
-        image: "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?q=80&w=1000"
+        image: "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?auto=format&fit=crop&w=200&q=70"
     },
     {
         quote: "The health camps aren't just about medicine; they're about bringing dignity and professional care to those who need it most.",
         author: "Dr. Priya Sharma",
         role: "Medical Volunteer",
-        image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=1000"
+        image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&q=70"
     },
     {
         quote: "Seeing the digital classrooms in action was a revelation. We aren't just giving books; we are giving children a portal to the entire world.",
         author: "James Wilson",
         role: "Education Specialist",
-        image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1000"
+        image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=70"
     }
 ];
 
@@ -163,7 +163,7 @@ const MultiStepForm = ({ selectedRole }: { selectedRole: string }) => {
                         exit={{ opacity: 0, x: -20 }}
                         className="space-y-6"
                     >
-                        <h3 className="text-3xl font-serif font-medium">Let's start with your name.</h3>
+                        <h2 className="text-3xl font-serif font-medium">Let's start with your name.</h2>
                         <div className="space-y-2">
                             <input
                                 type="text"
@@ -192,7 +192,7 @@ const MultiStepForm = ({ selectedRole }: { selectedRole: string }) => {
                         exit={{ opacity: 0, x: -20 }}
                         className="space-y-6"
                     >
-                        <h3 className="text-3xl font-serif font-medium">Where can we reach you?</h3>
+                        <h2 className="text-3xl font-serif font-medium">Where can we reach you?</h2>
                         <div className="space-y-2">
                             <input
                                 type="email"
@@ -221,7 +221,7 @@ const MultiStepForm = ({ selectedRole }: { selectedRole: string }) => {
                         exit={{ opacity: 0, x: -20 }}
                         className="space-y-6"
                     >
-                        <h3 className="text-3xl font-serif font-medium">Tell us a bit about your experience.</h3>
+                        <h2 className="text-3xl font-serif font-medium">Tell us a bit about your experience.</h2>
                         <div className="space-y-2">
                             <textarea
                                 rows={3}
@@ -276,13 +276,14 @@ const TestimonialSection = () => {
                             <img 
                                 src={testimonials[activeIndex].image} 
                                 alt={testimonials[activeIndex].author} 
+                                loading="lazy"
                                 className="w-full h-full object-cover rounded-full" 
                             />
                         </div>
                     </div>
-                    <h2 className="text-3xl md:text-5xl font-serif leading-tight mb-6 px-4">
+                    <div className="text-3xl md:text-5xl font-serif leading-tight mb-6 px-4 font-medium">
                         "{testimonials[activeIndex].quote}"
-                    </h2>
+                    </div>
                     <div className="font-bold text-sm tracking-widest uppercase text-gray-400">
                         {testimonials[activeIndex].author} • {testimonials[activeIndex].role}
                     </div>
@@ -414,7 +415,7 @@ const GetInvolved = () => {
                             { img: MEDIA.events.meeting, title: 'Team Meeting' }
                         ].map((item, i) => (
                             <div key={i} className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl bg-gray-900 overflow-hidden relative group snap-center cursor-pointer">
-                                <img src={item.img} alt={item.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-70 group-hover:opacity-100" />
+                                <img src={item.img} alt={item.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-70 group-hover:opacity-100" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
                                 <div className="absolute bottom-6 left-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                                     <div className="text-sm font-bold uppercase tracking-widest text-primary mb-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Event</div>
