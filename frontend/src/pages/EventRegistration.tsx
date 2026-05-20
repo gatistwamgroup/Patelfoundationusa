@@ -82,12 +82,38 @@ const EventRegistration = () => {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isRedirecting, setIsRedirecting] = useState(false);
+  const [redirectMessage, setRedirectMessage] = useState("Preparing secure PayPal checkout...");
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  useEffect(() => {
+    if (!isRedirecting) {
+      setRedirectMessage("Preparing secure PayPal checkout...");
+      return;
+    }
+
+    const messages = [
+      "Establishing secure connection...",
+      "Authorizing gateway credentials...",
+      "Securing session parameters...",
+      "Creating PayPal order...",
+      "Taking you to PayPal checkout..."
+    ];
+
+    let index = 0;
+    const interval = setInterval(() => {
+      if (index < messages.length) {
+        setRedirectMessage(messages[index]);
+        index++;
+      }
+    }, 1200);
+
+    return () => clearInterval(interval);
+  }, [isRedirecting]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target as HTMLInputElement;
@@ -163,7 +189,8 @@ const EventRegistration = () => {
       // 2. Initiate PayPal Payment
       setIsRedirecting(true);
       const paypalRes = await api.post('/paypal/initiate-event', { 
-        registrationId: data.data._id 
+        registrationId: data.data._id,
+        clientTimestamp: Date.now()
       });
       const paypalData = paypalRes.data;
 
@@ -309,13 +336,16 @@ const EventRegistration = () => {
               </div>
             </div>
             
-            <motion.div 
+            <motion.h2 
+              key={redirectMessage}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-2xl font-serif mb-2"
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+              className="text-2xl font-serif mb-2 text-center px-4"
             >
-              Preparing secure PayPal checkout...
-            </motion.div>
+              {redirectMessage}
+            </motion.h2>
             <p className="text-slate-400 text-sm max-w-[280px] text-center font-medium leading-relaxed">
               Redirecting you to PayPal to complete your registration securely.
             </p>
@@ -327,8 +357,6 @@ const EventRegistration = () => {
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* 1. HERO SECTION */}
       <section className="relative min-h-[90vh] flex flex-col lg:flex-row pt-32 lg:pt-10">
         {/* Left Content */}
         <motion.div
@@ -677,12 +705,12 @@ const EventRegistration = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label className={`text-[11px] font-bold ${fieldErrors.fullName ? 'text-red-500' : 'text-slate-700'}`}>Full Name <span className="text-red-500">*</span></label>
-                    <Input name="fullName" required value={formData.fullName} onChange={handleInputChange} className={`h-10 text-sm bg-slate-50 border-slate-200 focus:border-[#e08f24] focus:ring-[#e08f24] ${fieldErrors.fullName ? 'border-red-500 bg-red-50/50' : ''}`} />
+                    <Input name="fullName" required value={formData.fullName} disabled={isSubmitting || isRedirecting} onChange={handleInputChange} className={`h-10 text-sm bg-slate-50 border-slate-200 focus:border-[#e08f24] focus:ring-[#e08f24] ${fieldErrors.fullName ? 'border-red-500 bg-red-50/50' : ''}`} />
                     {fieldErrors.fullName && <p className="text-[9px] text-red-500 font-bold mt-0.5">{fieldErrors.fullName}</p>}
                   </div>
                   <div className="space-y-1">
                     <label className={`text-[11px] font-bold ${fieldErrors.email ? 'text-red-500' : 'text-slate-700'}`}>Email Address <span className="text-red-500">*</span></label>
-                    <Input type="email" name="email" required value={formData.email} onChange={handleInputChange} className={`h-10 text-sm bg-slate-50 border-slate-200 focus:border-[#e08f24] focus:ring-[#e08f24] ${fieldErrors.email ? 'border-red-500 bg-red-50/50' : ''}`} />
+                    <Input type="email" name="email" required value={formData.email} disabled={isSubmitting || isRedirecting} onChange={handleInputChange} className={`h-10 text-sm bg-slate-50 border-slate-200 focus:border-[#e08f24] focus:ring-[#e08f24] ${fieldErrors.email ? 'border-red-500 bg-red-50/50' : ''}`} />
                     {fieldErrors.email && <p className="text-[9px] text-red-500 font-bold mt-0.5">{fieldErrors.email}</p>}
                   </div>
                 </div>
@@ -690,12 +718,12 @@ const EventRegistration = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label className={`text-[11px] font-bold ${fieldErrors.phone ? 'text-red-500' : 'text-slate-700'}`}>Phone Number <span className="text-red-500">*</span></label>
-                    <Input name="phone" required value={formData.phone} onChange={handleInputChange} className={`h-10 text-sm bg-slate-50 border-slate-200 focus:border-[#e08f24] focus:ring-[#e08f24] ${fieldErrors.phone ? 'border-red-500 bg-red-50/50' : ''}`} />
+                    <Input name="phone" required value={formData.phone} disabled={isSubmitting || isRedirecting} onChange={handleInputChange} className={`h-10 text-sm bg-slate-50 border-slate-200 focus:border-[#e08f24] focus:ring-[#e08f24] ${fieldErrors.phone ? 'border-red-500 bg-red-50/50' : ''}`} />
                     {fieldErrors.phone && <p className="text-[9px] text-red-500 font-bold mt-0.5">{fieldErrors.phone}</p>}
                   </div>
                   <div className="space-y-1">
                     <label className={`text-[11px] font-bold ${fieldErrors.city ? 'text-red-500' : 'text-slate-700'}`}>City, State <span className="text-red-500">*</span></label>
-                    <Input name="city" required value={formData.city} onChange={handleInputChange} className={`h-10 text-sm bg-slate-50 border-slate-200 focus:border-[#e08f24] focus:ring-[#e08f24] ${fieldErrors.city ? 'border-red-500 bg-red-50/50' : ''}`} />
+                    <Input name="city" required value={formData.city} disabled={isSubmitting || isRedirecting} onChange={handleInputChange} className={`h-10 text-sm bg-slate-50 border-slate-200 focus:border-[#e08f24] focus:ring-[#e08f24] ${fieldErrors.city ? 'border-red-500 bg-red-50/50' : ''}`} />
                     {fieldErrors.city && <p className="text-[9px] text-red-500 font-bold mt-0.5">{fieldErrors.city}</p>}
                   </div>
                 </div>
@@ -704,7 +732,7 @@ const EventRegistration = () => {
                   <div className="space-y-1">
                     <label className="text-[11px] font-bold text-slate-700">Number of Guests <span className="text-red-500">*</span></label>
                     <div className="relative group">
-                      <select name="guests" value={formData.guests} onChange={handleInputChange} className="w-full h-10 text-sm bg-slate-50 border border-slate-200 rounded-md px-3 appearance-none outline-none group-focus-within:border-[#e08f24] group-focus-within:ring-1 group-focus-within:ring-[#e08f24] transition-all">
+                      <select name="guests" value={formData.guests} disabled={isSubmitting || isRedirecting} onChange={handleInputChange} className="w-full h-10 text-sm bg-slate-50 border border-slate-200 rounded-md px-3 appearance-none outline-none group-focus-within:border-[#e08f24] group-focus-within:ring-1 group-focus-within:ring-[#e08f24] transition-all disabled:opacity-50">
                         {[1, 2, 3, 4, 5, 6, 7, 8].map(n => <option key={n} value={n}>{n}</option>)}
                       </select>
                       <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none group-focus-within:text-[#e08f24] transition-colors" />
@@ -713,7 +741,7 @@ const EventRegistration = () => {
                   <div className="space-y-1">
                     <label className="text-[11px] font-bold text-slate-700">Ticket Type <span className="text-red-500">*</span></label>
                     <div className="relative group">
-                      <select name="ticketType" value={formData.ticketType} onChange={handleInputChange} className="w-full h-10 text-sm bg-slate-50 border border-slate-200 rounded-md px-3 appearance-none outline-none group-focus-within:border-[#e08f24] group-focus-within:ring-1 group-focus-within:ring-[#e08f24] transition-all">
+                      <select name="ticketType" value={formData.ticketType} disabled={isSubmitting || isRedirecting} onChange={handleInputChange} className="w-full h-10 text-sm bg-slate-50 border border-slate-200 rounded-md px-3 appearance-none outline-none group-focus-within:border-[#e08f24] group-focus-within:ring-1 group-focus-within:ring-[#e08f24] transition-all disabled:opacity-50">
                         <option>Standard Seat ($150)</option>
                         <option>VIP Table ($1200)</option>
                       </select>
@@ -725,11 +753,11 @@ const EventRegistration = () => {
 
                 <div className="space-y-1">
                   <label className="text-[11px] font-bold text-slate-700">Message (Optional)</label>
-                  <textarea name="message" value={formData.message} onChange={handleInputChange} className="w-full h-16 text-sm bg-slate-50 border border-slate-200 rounded-md p-3 outline-none resize-none focus:border-[#e08f24] focus:ring-1 focus:ring-[#e08f24] transition-all" placeholder="Enter your message..." />
+                  <textarea name="message" value={formData.message} disabled={isSubmitting || isRedirecting} onChange={handleInputChange} className="w-full h-16 text-sm bg-slate-50 border border-slate-200 rounded-md p-3 outline-none resize-none focus:border-[#e08f24] focus:ring-1 focus:ring-[#e08f24] transition-all disabled:opacity-50" placeholder="Enter your message..." />
                 </div>
 
                 <div className="flex items-start gap-2 pt-1">
-                  <input type="checkbox" id="volunteer" name="volunteer" checked={formData.volunteer} onChange={handleInputChange} className="mt-0.5 border-slate-300 rounded text-[#e08f24] focus:ring-[#e08f24]" />
+                  <input type="checkbox" id="volunteer" name="volunteer" checked={formData.volunteer} disabled={isSubmitting || isRedirecting} onChange={handleInputChange} className="mt-0.5 border-slate-300 rounded text-[#e08f24] focus:ring-[#e08f24] disabled:opacity-50" />
                   <label htmlFor="volunteer" className="text-xs text-slate-600 cursor-pointer select-none">I would like to learn about volunteering opportunities</label>
                 </div>
 

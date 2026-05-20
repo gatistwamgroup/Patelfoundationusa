@@ -38,7 +38,13 @@ app.get('/', (req, res) => {
 
 // Ping endpoint for anti-sleep and monitoring
 app.get('/ping', (req, res) => {
-  console.log('[Health Check] Ping received.');
+  const timestamp = new Date().toISOString();
+  const ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown';
+  const userAgent = req.headers['user-agent'] || 'unknown';
+  
+  console.log("🔥 UPTIME PING RECEIVED:", timestamp);
+  console.log(`[Health Check] IP: ${ip} | User-Agent: ${userAgent}`);
+  
   res.status(200).json({
     status: 'ok',
     message: 'Patel Foundation backend is alive'

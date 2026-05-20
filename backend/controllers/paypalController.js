@@ -18,16 +18,39 @@ const baseHeaders = {
     "Connection": "keep-alive",
 };
 
+const Setting = require("../models/Setting");
+
 // ─── In-memory access-token cache (~9 hours TTL) ───────────────────────────
 let cachedToken = null;
 let tokenExpiresAt = 0;
 
 // ─── Helper: Generate (or return cached) PayPal OAuth token ────────────────
 const generateAccessToken = async () => {
-    if (cachedToken && Date.now() < tokenExpiresAt - 60_000) {
+    const now = Date.now();
+    
+    // 1. Check in-memory cache first
+    if (cachedToken && now < tokenExpiresAt - 60_000) {
+        console.log("[PayPal] Reusing valid access token from in-memory cache.");
         return cachedToken;
     }
 
+    // 2. Check MongoDB persistent cache next
+    try {
+        const dbTokenSetting = await Setting.findOne({ key: "paypal_access_token" });
+        if (dbTokenSetting && dbTokenSetting.value && dbTokenSetting.value.token && dbTokenSetting.value.expiresAt) {
+            const { token, expiresAt } = dbTokenSetting.value;
+            if (now < expiresAt - 60_000) {
+                console.log("[PayPal] Reusing valid access token from database cache.");
+                cachedToken = token;
+                tokenExpiresAt = expiresAt;
+                return cachedToken;
+            }
+        }
+    } catch (dbErr) {
+        console.error("[PayPal] Error reading access token from DB:", dbErr.message);
+    }
+
+    // 3. Fetch new token from PayPal (Cache Miss)
     if (!process.env.PAYPAL_CLIENT_ID || !process.env.PAYPAL_SECRET) {
         throw new Error("Missing PayPal credentials in environment");
     }
@@ -36,7 +59,8 @@ const generateAccessToken = async () => {
         `${process.env.PAYPAL_CLIENT_ID}:${process.env.PAYPAL_SECRET}`
     ).toString("base64");
 
-    console.log("[PayPal] Fetching new access token...");
+    console.log("[PayPal] Access token cache miss. Requesting new token from PayPal...");
+    const tokenStartTime = Date.now();
 
     const tokenResponse = await axios({
         url: `${process.env.PAYPAL_BASE_URL}/v1/oauth2/token`,
@@ -51,7 +75,8 @@ const generateAccessToken = async () => {
         timeout: 10_000,
     });
 
-    console.log("[PayPal] ACCESS TOKEN response:", {
+    const tokenDuration = Date.now() - tokenStartTime;
+    console.log(`[PayPal] ACCESS TOKEN API response (${tokenDuration}ms):`, {
         scope: tokenResponse.data.scope?.slice(0, 60),
         expires_in: tokenResponse.data.expires_in,
         token_type: tokenResponse.data.token_type,
@@ -59,6 +84,26 @@ const generateAccessToken = async () => {
 
     cachedToken = tokenResponse.data.access_token;
     tokenExpiresAt = Date.now() + tokenResponse.data.expires_in * 1000;
+
+    // 4. Save the new token to database cache
+    try {
+        await Setting.findOneAndUpdate(
+            { key: "paypal_access_token" },
+            {
+                key: "paypal_access_token",
+                value: {
+                    token: cachedToken,
+                    expiresAt: tokenExpiresAt
+                },
+                category: "system",
+                description: "Cached PayPal OAuth Access Token"
+            },
+            { upsert: true, new: true }
+        );
+        console.log("[PayPal] Saved new access token to database cache successfully.");
+    } catch (dbSaveErr) {
+        console.error("[PayPal] Failed to save access token to DB cache:", dbSaveErr.message);
+    }
 
     return cachedToken;
 };
@@ -70,6 +115,7 @@ const generateAccessToken = async () => {
  * @access Public
  */
 const initiateDonation = async (req, res) => {
+    const backendReceiveTime = Date.now();
     try {
         const {
             // New "full donor" fields
@@ -83,16 +129,21 @@ const initiateDonation = async (req, res) => {
             comment,
             isAnonymous,
             hideAmount,
-
+ 
             // Legacy fields (still accepted to avoid breaking old clients)
             name: legacyName,
             email,
             phone,
             amount,
-
+ 
             // Support for bank transfer
             paymentMethod,
+            clientTimestamp
         } = req.body || {};
+
+        if (clientTimestamp) {
+            console.log(`[Timing] Network Transit Delay: ${backendReceiveTime - clientTimestamp}ms`);
+        }
 
         const toBool = (v) => v === true || v === "true" || v === "1";
 
@@ -194,8 +245,11 @@ const initiateDonation = async (req, res) => {
         }
         // --------------------------------------------
 
-        // 3. Create Pending Record in DB
-        const pendingDonation = await Donation.create({
+        // 3. Create Pending Record in DB and fetch access token concurrently
+        console.log("[PayPal] Initiating DB pending record creation and access token resolution in parallel...");
+        const parallelStartTime = Date.now();
+
+        const dbPromise = Donation.create({
             // Legacy-compatible fields
             name: derivedName,
             email: normalizedEmail,
@@ -220,6 +274,11 @@ const initiateDonation = async (req, res) => {
             paymentMethod: paymentMethod || "PAYPAL"
         });
 
+        const tokenPromise = generateAccessToken();
+
+        const [pendingDonation, accessToken] = await Promise.all([dbPromise, tokenPromise]);
+        const parallelDuration = Date.now() - parallelStartTime;
+        console.log(`[Timing] Parallel Tasks (DB Creation + Token Fetch) duration: ${parallelDuration}ms`);
         console.log(`[DB] Created Pending Donation: ${customId}`);
 
         // 4. Create PayPal Order
@@ -236,8 +295,6 @@ const initiateDonation = async (req, res) => {
 
         console.log(`[PayPal] Configured return_url: ${return_url} (Source: ${source})`);
         console.log(`[PayPal] Configured cancel_url: ${cancel_url}`);
-
-        const accessToken = await generateAccessToken();
 
         const orderPayload = {
             intent: "CAPTURE",
@@ -261,6 +318,7 @@ const initiateDonation = async (req, res) => {
             }
         };
 
+        const orderStartTime = Date.now();
         const orderResponse = await axios({
             url: `${process.env.PAYPAL_BASE_URL}/v2/checkout/orders`,
             method: "POST",
@@ -273,14 +331,20 @@ const initiateDonation = async (req, res) => {
             httpsAgent,
             timeout: 15_000,
         });
+        const orderDuration = Date.now() - orderStartTime;
+        console.log(`[Timing] PayPal Order Creation duration: ${orderDuration}ms`);
 
         const approveLink = orderResponse.data.links.find(l => l.rel === 'approve');
 
         console.log(`[PayPal] Order ${orderResponse.data.id} created for ${customId}`);
 
+        const totalBackendDuration = Date.now() - backendReceiveTime;
+        console.log(`[Timing] Total Backend initiateDonation duration: ${totalBackendDuration}ms`);
+
         return res.status(201).json({
             id: orderResponse.data.id,
-            approvalUrl: approveLink?.href
+            approvalUrl: approveLink?.href,
+            backendDuration: totalBackendDuration
         });
 
     } catch (error) {
@@ -655,14 +719,28 @@ const warmToken = async (_req, res) => {
  * @access Public
  */
 const initiateEventPayment = async (req, res) => {
+    const backendReceiveTime = Date.now();
     try {
-        const { registrationId } = req.body;
+        const { registrationId, clientTimestamp } = req.body;
+
+        if (clientTimestamp) {
+            console.log(`[Timing] Event Payment Network Transit Delay: ${backendReceiveTime - clientTimestamp}ms`);
+        }
 
         if (!registrationId) {
             return res.status(400).json({ success: false, message: "Registration ID is required" });
         }
 
-        const registration = await EventRegistration.findById(registrationId);
+        console.log("[PayPal] Initiating DB lookup and access token resolution in parallel for event registration...");
+        const parallelStartTime = Date.now();
+
+        const dbPromise = EventRegistration.findById(registrationId);
+        const tokenPromise = generateAccessToken();
+
+        const [registration, accessToken] = await Promise.all([dbPromise, tokenPromise]);
+        const parallelDuration = Date.now() - parallelStartTime;
+        console.log(`[Timing] Parallel Tasks (DB Lookup + Token Fetch) duration: ${parallelDuration}ms`);
+
         if (!registration) {
             return res.status(404).json({ success: false, message: "Registration not found" });
         }
@@ -671,7 +749,6 @@ const initiateEventPayment = async (req, res) => {
             return res.status(400).json({ success: false, message: "This registration is already completed and paid." });
         }
 
-        const accessToken = await generateAccessToken();
         const origin = req.headers.origin || req.headers.referer || process.env.FRONTEND_URL || "http://localhost:8080";
         const baseUrl = origin.replace(/\/$/, "");
 
@@ -699,6 +776,7 @@ const initiateEventPayment = async (req, res) => {
 
         console.log(`[PayPal] Event Order return_url: ${baseUrl}/success`);
 
+        const orderStartTime = Date.now();
         const orderResponse = await axios({
             url: `${process.env.PAYPAL_BASE_URL}/v2/checkout/orders`,
             method: "POST",
@@ -711,12 +789,18 @@ const initiateEventPayment = async (req, res) => {
             httpsAgent,
             timeout: 15_000,
         });
+        const orderDuration = Date.now() - orderStartTime;
+        console.log(`[Timing] PayPal Event Order Creation duration: ${orderDuration}ms`);
 
         console.log(`[PayPal] Event Order ${orderResponse.data.id} created for ${registration.customId}`);
 
+        const totalBackendDuration = Date.now() - backendReceiveTime;
+        console.log(`[Timing] Total Backend initiateEventPayment duration: ${totalBackendDuration}ms`);
+
         return res.status(201).json({
             id: orderResponse.data.id,
-            approvalUrl: orderResponse.data.links.find(l => l.rel === 'approve')?.href
+            approvalUrl: orderResponse.data.links.find(l => l.rel === 'approve')?.href,
+            backendDuration: totalBackendDuration
         });
 
     } catch (error) {
