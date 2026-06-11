@@ -98,23 +98,32 @@ io.on('connection', (socket) => {
 // Export io globally for controllers to use
 app.set('io', io);
 
-// --- KEEP ALIVE MECHANISM (Render Free Tier) ---
-const https = require('https');
+// --- KEEP ALIVE MECHANISM (Render Free Tier) USING CRON ---
+const cron = require('node-cron');
+const axios = require('axios');
 
-// Self-ping every 14 minutes to prevent sleep
-setInterval(() => {
-  if (process.env.NODE_ENV === 'production' && process.env.BACKEND_URL) {
-    console.log('[Keep-Alive] Pinging self to stay awake...');
-    const pingUrl = `${process.env.BACKEND_URL.replace(/\/$/, '')}/ping`;
-    const protocolClient = pingUrl.startsWith('https') ? https : http;
-    
-    protocolClient.get(pingUrl, (res) => {
-      console.log(`[Keep-Alive] Status: ${res.statusCode}`);
-    }).on('error', (err) => {
-      console.error(`[Keep-Alive] Error: ${err.message}`);
-    });
+// Self-ping function
+const pingSelf = async () => {
+  const port = process.env.PORT || 5000;
+  const url = process.env.RENDER_EXTERNAL_URL || process.env.BACKEND_URL || `http://localhost:${port}`;
+
+  try {
+    const pingUrl = `${url.replace(/\/$/, '')}/ping`;
+    console.log(`⏰ [Cron Job] Keep-Alive: Pinging backend at ${pingUrl}...`);
+    const response = await axios.get(pingUrl);
+    console.log(`⏰ [Cron Job] Keep-Alive: Ping successful. Status: ${response.status}`);
+  } catch (err) {
+    console.error(`⏰ [Cron Job] Keep-Alive: Error pinging backend: ${err.message}`);
   }
-}, 14 * 60 * 1000); 
+};
+
+// Schedule cron job to run every 14 minutes
+cron.schedule('*/14 * * * *', () => {
+  pingSelf();
+});
+
+// Also run 10 seconds after server startup to verify the connection is active
+setTimeout(pingSelf, 10000); 
 
 server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
