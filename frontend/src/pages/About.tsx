@@ -12,8 +12,6 @@ import aboutBg from '@/assets/bg.webp';
 // Team member image imports (proper imports so Vite bundles them for production)
 import imgJigneshPatel from '@/assets/img/jignesh-patel.webp';
 import imgShreyaPatel from '@/assets/img/shreya-patel.webp';
-import imgDeepalMacwan from '@/assets/img/deepal-macwan.webp';
-import imgHiralMacwan from '@/assets/img/hiral-macwan.webp';
 import imgSejalPanchal from '@/assets/img/Sejal-panchal.webp';
 import imgParthPatel from '@/assets/img/parth-patel.webp';
 import imgKush from '@/assets/img/kush.webp';
@@ -95,10 +93,10 @@ const TEAM = [
     { name: "Darshan Patel", role: "Director", img: imgDarshan },
     { name: "Jignesh Patel", role: "Head of Operations", img: imgJigneshPatel },
     { name: "Shreya Patel", role: "Treasurer", img: imgShreyaPatel },
-    { name: "Deepak Macwan", role: "Treasurer", img: imgDeepalMacwan },
-    { name: "Hiral Macwan", role: "Treasurer", img: imgHiralMacwan },
-    { name: "Sejal Panchal", role: "Treasurer", img: imgSejalPanchal },
+   { name: "Sejal Panchal", role: "Treasurer", img: imgSejalPanchal },
     { name: "Parth Patel", role: "Treasurer", img: imgParthPatel },
+    { name: "Pruthviraj Rathod", role: "Teacher", img: "/assets/img/pruthviraj-rathod.webp" },
+    { name: "Rupalben Raval", role: "Teacher", img: "/assets/img/rupalben-raval.webp" },
 ];
 
 // --- MOUSE MOVEMENT LOGIC ---
@@ -174,7 +172,7 @@ const About = () => {
             <SEO
                 title="Our Story & Mission | US-Based 501(c)(3) Charity"
                 description="Discover how the Patel Foundation bridges the US and India to provide education, health, and joy to rural communities. Learn about our 100% transparency model."
-                keywords="About Patel Foundation, NGO History, US-India Charity, Kunj Patel, 501c3 Nonprofit Mission, Global Seva"
+                keywords="About Patel Foundation, NGO History, US-India Charity, Kush Patel, 501c3 Nonprofit Mission, Global Seva"
             />
 
             <Navbar theme="dark" />
@@ -287,7 +285,7 @@ const About = () => {
                                 <img src={imgKush} className="w-full h-full object-cover" alt="Kush Patel" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-12">
                                     <p className="text-white text-3xl font-serif">"We are the architects of our own future."</p>
-                                    <p className="text-white/70 mt-4 uppercase tracking-widest text-sm">— Kunj Patel</p>
+                                    <p className="text-white/70 mt-4 uppercase tracking-widest text-sm">— Kush Patel</p>
                                 </div>
                             </div>
                         </div>
@@ -298,7 +296,7 @@ const About = () => {
                                 <img src={imgKush} className="w-full h-full object-cover" alt="Kush Patel" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8">
                                     <p className="text-white text-2xl font-serif">"We are the architects of our own future."</p>
-                                    <p className="text-white/70 mt-2 uppercase tracking-widest text-xs">— Kunj Patel</p>
+                                    <p className="text-white/70 mt-2 uppercase tracking-widest text-xs">— Kush Patel</p>
                                 </div>
                             </div>
                         </div>
@@ -309,7 +307,7 @@ const About = () => {
                                 <span className="text-orange-600 font-bold uppercase tracking-widest text-sm mb-4 block">Chapter 01</span>
                                 <h2 className="text-5xl font-serif mb-8 text-slate-900">The Roots.</h2>
                                 <p className="text-xl text-slate-600 leading-relaxed">
-                                    Kunj Patel grew up in the dusty lanes of Kavitha. He saw brilliance in his peers but watched opportunity fade due to poverty. He vowed that if he ever succeeded, his success would belong to Kavitha first.
+                                    Kush Patel grew up in the dusty lanes of Kavitha. He saw brilliance in his peers but watched opportunity fade due to poverty. He vowed that if he ever succeeded, his success would belong to Kavitha first.
                                 </p>
                             </FadeIn>
                             <FadeIn>
