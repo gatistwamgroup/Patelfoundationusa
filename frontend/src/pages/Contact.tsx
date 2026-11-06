@@ -154,7 +154,7 @@ const Contact = () => {
                                     <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-orange-400 mb-2 block">Our Foundations</span>
                                     <div className="text-3xl font-serif text-white mb-4 font-medium">Deeply Rooted, <br /> Globally Focused.</div>
                                     <div className="flex flex-col">
-                                        <span className="font-handwritten text-4xl text-white/90">Kunj Patel</span>
+                                        <span className="font-handwritten text-4xl text-white/90">Kush Patel</span>
                                         <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Founder & Visionary</span>
                                     </div>
                                 </div>
@@ -241,7 +241,7 @@ const Contact = () => {
                                                      if (errors.name) setErrors(prev => ({ ...prev, name: '' }));
                                                  }}
                                                  className={`w-full bg-transparent border-b-2 py-3 text-lg transition-all placeholder:text-slate-300 outline-none ${errors.name ? 'border-red-500' : 'border-slate-100 focus:border-orange-500'}`}
-                                                 placeholder="Kunj Patel"
+                                                 placeholder="Kush Patel"
                                              />
                                              {errors.name && <span className="text-[10px] text-red-500 font-bold uppercase tracking-wider">{errors.name}</span>}
                                          </div>
