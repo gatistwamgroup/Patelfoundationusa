@@ -14,7 +14,7 @@ const FounderLetter = () => {
                             <div className="relative z-10 aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl">
                                 <img
                                     src="/assets/fl.webp"
-                                    alt="Kunj Patel in Kavitha"
+                                    alt="Kush Patel in Kavitha"
                                     className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-1000"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -64,7 +64,7 @@ const FounderLetter = () => {
                                         whileInView={{ opacity: 1, scale: 1 }}
                                         className="font-handwritten text-4xl sm:text-5xl md:text-7xl text-primary opacity-90 mb-2"
                                     >
-                                        Kunj Patel
+                                        Kush Patel
                                     </motion.div>
                                     <div className="flex items-center gap-4">
                                         <span className="text-slate-400 text-xs font-bold uppercase tracking-[0.4em]">Founder & Visionary</span>
