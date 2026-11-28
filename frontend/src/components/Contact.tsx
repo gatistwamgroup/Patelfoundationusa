@@ -68,8 +68,8 @@ const Contact = () => {
                 </div>
                 <div>
                   <h3 className="font-medium text-foreground mb-1">Call Us</h3>
-                  <a href="tel:+1-800-555-0199" className="text-muted-foreground hover:text-primary transition-colors">
-                    +1 (800) 555-0199
+                  <a href="tel:+1-609-705-8233" className="text-muted-foreground hover:text-primary transition-colors">
+                    +1 (609) 705-8233
                   </a>
                 </div>
               </motion.div>
@@ -85,8 +85,7 @@ const Contact = () => {
                 <div>
                   <h3 className="font-medium text-foreground mb-1">Visit Us</h3>
                   <p className="text-muted-foreground">
-                    123 Foundation Way, Suite 500<br />
-                    New York, NY 10001
+                   New Jersey, USA
                   </p>
                 </div>
               </motion.div>
