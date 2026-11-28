@@ -52,8 +52,8 @@ const Contact = () => {
                 </div>
                 <div>
                   <h3 className="font-medium text-foreground mb-1">Email Us</h3>
-                  <a href="mailto:info@patelfoundation.org" className="text-muted-foreground hover:text-primary transition-colors">
-                    info@patelfoundation.org
+                  <a href="mailto:thepatelfoundation19@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
+                    thepatelfoundation19@gmail.com
                   </a>
                 </div>
               </motion.div>
