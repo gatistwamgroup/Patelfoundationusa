@@ -168,7 +168,7 @@ const Contact = () => {
                                     </div>
                                     <div>
                                         <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Email</div>
-                                        <p className="text-lg font-medium text-slate-800">info@patelfoundation.org</p>
+                                        <p className="text-lg font-medium text-slate-800">thepatelfoundation19@gmail.com</p>
                                     </div>
                                 </div>
 
@@ -178,7 +178,7 @@ const Contact = () => {
                                     </div>
                                     <div>
                                         <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Phone</div>
-                                        <p className="text-lg font-medium text-slate-800">+1 (800) 555-0199</p>
+                                        <p className="text-lg font-medium text-slate-800">+1 (609) 705-8233</p>
                                     </div>
                                 </div>
 
@@ -189,8 +189,7 @@ const Contact = () => {
                                     <div>
                                         <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">HQ</div>
                                         <p className="text-lg font-medium text-slate-800 leading-snug">
-                                            123 Foundation Way, Suite 500<br />
-                                            New York, NY 10001
+                                           New Jersey, USA
                                         </p>
                                     </div>
                                 </div>
