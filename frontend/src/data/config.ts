@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
         instagram: "https://instagram.com/patelfoundation",
         facebook: "https://facebook.com/patelfoundation",
         twitter: "https://twitter.com/patelfoundation",
-        whatsapp: "https://wa.me/1234567890", // Updated to WhatsApp
+        whatsapp: "https://wa.me/16097058233", // Updated to WhatsApp
         youtube: "https://youtube.com/@patelfoundation"
     }
 };
