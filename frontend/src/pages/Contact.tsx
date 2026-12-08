@@ -79,7 +79,7 @@ const Contact = () => {
         <main className="min-h-screen bg-[#FDFBF7] text-slate-900 selection:bg-orange-100 selection:text-orange-900 font-sans">
             <SEO 
                 title="Contact Our US Headquarters | Patel Foundation" 
-                description="Connect with our New York-based team for partnerships, 501(c)(3) donation inquiries, or volunteering opportunities in India. We're here to bridge the gap." 
+                description="Contact the Patel Foundation, a 501(c)(3) nonprofit, for partnerships, donation questions, or volunteering. Mailing address: 169 S Mannheim Ave, Egg Harbor City, NJ 08215." 
                 keywords="Contact Patel Foundation, USA NGO Contact, Non-profit Partnerships, Volunteer in India from USA, Donate Inquiry"
             />
             <Navbar theme="light" />
@@ -155,7 +155,7 @@ const Contact = () => {
                                     <div className="text-3xl font-serif text-white mb-4 font-medium">Deeply Rooted, <br /> Globally Focused.</div>
                                     <div className="flex flex-col">
                                         <span className="font-handwritten text-4xl text-white/90">Kush Patel</span>
-                                        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Founder & Visionary</span>
+                                        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Co-Founder</span>
                                     </div>
                                 </div>
                             </motion.div>
