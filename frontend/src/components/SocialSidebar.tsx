@@ -6,7 +6,7 @@ const socialLinks = [
     { icon: Facebook, href: 'https://www.facebook.com/patelfoundation2019', label: 'Facebook', color: 'hover:bg-[#1877F2]' },
     { icon: Youtube, href: 'https://www.youtube.com/@PatelFoundationUSA', label: 'YouTube', color: 'hover:bg-[#FF0000]' },
     { icon: Instagram, href: 'https://www.instagram.com/the_patelfoundation/', label: 'Instagram', color: 'hover:bg-[#E4405F]' },
-    { icon: WhatsAppIcon, href: 'https://wa.me/1234567890', label: 'WhatsApp', color: 'hover:bg-[#25D366]' },
+    { icon: WhatsAppIcon, href: 'https://wa.me/16097058233', label: 'WhatsApp', color: 'hover:bg-[#25D366]' },
 ];
 
 const SocialSidebar = () => {
