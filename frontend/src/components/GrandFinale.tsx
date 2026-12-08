@@ -150,7 +150,7 @@ const GrandFinale = () => {
                     <div className="flex gap-3">
                         <SocialLink icon={Instagram} href="https://www.instagram.com/the_patelfoundation/" label="Instagram" />
                         <SocialLink icon={Youtube} href="https://www.youtube.com/@PatelFoundationUSA" label="YouTube" />
-                        <SocialLink icon={WhatsAppIcon} href="https://wa.me/1234567890" label="WhatsApp" />
+                        <SocialLink icon={WhatsAppIcon} href="https://wa.me/16097058233" label="WhatsApp" />
                         <SocialLink icon={Facebook} href="https://www.facebook.com/patelfoundation2019" label="Facebook" />
                     </div>
                 </div>
